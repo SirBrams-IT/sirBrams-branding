@@ -9,13 +9,13 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/static/assets/img/icon-192.png",
+      "src": "/static/assets/img/SirBrams.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any maskable"
     },
     {
-      "src": "/static/assets/img/icon-512.png",
+      "src": "/static/assets/img/SirBrams.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any maskable"
