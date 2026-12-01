@@ -1,0 +1,58 @@
+/* SirBrams PWA: install card, update bar and offline badge.
+   Uses the tokens from sb.css (--accent, --gold, --ink ...) with fallbacks. */
+
+.pwa-card {
+  position: fixed; z-index: 120;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: min(calc(100vw - 2rem), 24rem);
+  padding: 1rem 1rem .9rem;
+  background: var(--paper, #fff); color: var(--ink, #0B0D2A);
+  border: 1px solid var(--line, #E2E4EF); border-top: 3px solid var(--gold, #FFD700);
+  border-radius: 12px; box-shadow: 0 12px 34px rgba(11,13,42,.18);
+  animation: pwa-in .3s ease both;
+}
+.pwa-card[hidden] { display: none; }
+.pwa-card.is-leaving { opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+.pwa-card-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .6rem; }
+.pwa-card-head img { height: 34px; width: auto; max-width: 70%; }
+.pwa-x { border: 0; background: none; color: var(--muted, #61667F); font-size: 1rem; padding: .25rem; border-radius: 6px; cursor: pointer; }
+.pwa-x:hover { color: var(--ink, #0B0D2A); }
+.pwa-card h2 { margin: 0 0 .25rem; font-size: 1rem; font-weight: 600; }
+.pwa-card p { margin: 0 0 .8rem; font-size: .9rem; line-height: 1.5; color: var(--ink-2, #3E4260); }
+.pwa-steps { margin: 0 0 .8rem; padding-left: 1.1rem; font-size: .9rem; line-height: 1.6; color: var(--ink-2, #3E4260); }
+.pwa-steps i { color: var(--accent, #000080); }
+.pwa-actions { display: flex; gap: .5rem; }
+.pwa-actions .btn { flex: 1; justify-content: center; }
+
+/* Update bar: sits at the top so it never fights the chat buttons */
+.pwa-update {
+  position: fixed; z-index: 310; left: 50%; top: max(.75rem, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: .75rem;
+  width: min(calc(100vw - 1.5rem), 28rem); padding: .7rem .8rem;
+  background: var(--ink, #0B0D2A); color: #fff; border-left: 3px solid var(--gold, #FFD700);
+  border-radius: 10px; box-shadow: 0 10px 28px rgba(11,13,42,.3); font-size: .9rem;
+  animation: pwa-drop .3s ease both;
+}
+.pwa-update[hidden] { display: none; }
+.pwa-update span { flex: 1; }
+.pwa-update button { border: 0; border-radius: 6px; padding: .45rem .8rem; font: inherit; font-weight: 600; cursor: pointer; }
+.pwa-update .pwa-go { background: var(--gold, #FFD700); color: var(--accent, #000080); }
+.pwa-update .pwa-later { background: none; color: #B5B8CE; padding: .45rem .4rem; }
+.pwa-update .pwa-later:hover { color: #fff; }
+
+/* Footer / nav install link is only shown when the app can be installed */
+[data-pwa-install][hidden] { display: none !important; }
+html.is-pwa [data-pwa-install] { display: none !important; }
+
+/* In the installed app: respect the notch and the home indicator */
+html.is-pwa body { padding-bottom: env(safe-area-inset-bottom); }
+
+@media (max-width: 560px) {
+  /* sit above the WhatsApp / chat buttons on phones */
+  .pwa-card { left: 1rem; right: 1rem; width: auto; bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 3.6rem); }
+}
+@keyframes pwa-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pwa-drop { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .pwa-card, .pwa-update { animation: none; } }
