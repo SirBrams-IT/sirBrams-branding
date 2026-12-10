@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W43SCJJ3"></script>
-<script>
+<script nonce="{{ request.csp_nonce }}">
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
